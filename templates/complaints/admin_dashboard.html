@@ -1,0 +1,508 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Admin Dashboard</title>
+    <link
+        rel="stylesheet"
+        href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css"
+    >
+
+    <style>
+        body {
+            margin: 0;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: linear-gradient(120deg, #4e54c8, #8f94fb);
+            background-size: 200% 200%;
+            animation: gradientMove 10s ease infinite;
+            font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+        }
+
+        @keyframes gradientMove {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        .main-wrapper {
+            width: 95%;
+            max-width: 1150px;
+        }
+
+        .title-block {
+            text-align: center;
+            color: #fff;
+            margin-bottom: 24px;
+        }
+
+        .title-block h1 {
+            font-weight: 700;
+        }
+
+        .title-block p {
+            opacity: 0.9;
+        }
+
+        .page-card {
+            border-radius: 24px;
+            overflow: hidden;
+            background: #ffffff;
+            box-shadow: 0 24px 50px rgba(0, 0, 0, 0.28);
+            padding: 22px;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0;
+            animation: cardPop 0.55s ease-out;
+        }
+
+        @keyframes cardPop {
+            from {
+                opacity: 0;
+                transform: translateY(30px) scale(0.97);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0) scale(1);
+            }
+        }
+
+        .page-left {
+            flex: 1 1 35%;
+            padding: 28px 22px;
+            background: radial-gradient(circle at top left, #8f94fb, #4e54c8);
+            color: #fff;
+            border-radius: 20px;
+            margin-right: 16px;
+            position: relative;
+            overflow: hidden;
+            min-height: 320px;
+        }
+
+        .page-left::before {
+            content: "";
+            position: absolute;
+            width: 180px;
+            height: 180px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.12);
+            top: -50px;
+            right: -60px;
+            animation: floatBlob 6s ease-in-out infinite alternate;
+        }
+
+        @keyframes floatBlob {
+            from { transform: translateY(0); }
+            to   { transform: translateY(16px); }
+        }
+
+        .page-left h2 {
+            font-weight: 700;
+            margin-bottom: 8px;
+        }
+
+        .page-left p {
+            font-size: 0.95rem;
+            opacity: 0.95;
+        }
+
+        .left-badge {
+            display: inline-block;
+            padding: 6px 12px;
+            border-radius: 999px;
+            background: rgba(255, 255, 255, 0.18);
+            font-size: 0.8rem;
+            margin-bottom: 10px;
+        }
+
+        .page-right {
+            flex: 1 1 60%;
+            padding: 24px 24px 18px;
+            position: relative;
+        }
+
+        .page-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 12px;
+        }
+
+        .page-header h3 {
+            margin: 0;
+            font-weight: 600;
+        }
+
+        .top-actions a {
+            margin-left: 6px;
+        }
+
+        .stats-row .card {
+            border-radius: 16px;
+            border: none;
+        }
+
+        .stats-row h3 {
+            margin: 0;
+        }
+
+        .filters-row {
+            margin-top: 10px;
+            margin-bottom: 14px;
+        }
+
+        .form-select,
+        .form-select:focus {
+            border-radius: 10px;
+            box-shadow: none;
+            border: 1px solid #ddd;
+        }
+
+        .btn-primary,
+        .btn-outline-secondary,
+        .btn-outline-dark,
+        .btn-danger {
+            border-radius: 999px;
+            padding: 8px 14px;
+            font-weight: 500;
+        }
+
+        .btn-primary:hover,
+        .btn-outline-secondary:hover,
+        .btn-outline-dark:hover,
+        .btn-danger:hover {
+            transform: translateY(-1px);
+            box-shadow: 0 10px 20px rgba(78, 84, 200, 0.2);
+        }
+
+        .card-inner {
+            border-radius: 16px;
+            border: 1px solid #eee;
+            padding: 10px;
+            max-height: 420px;
+            overflow-y: auto;
+        }
+
+        table {
+            margin-bottom: 0;
+        }
+
+        .table thead th {
+            border-top: none;
+        }
+
+        .table tbody tr {
+            transition: background 0.15s ease, transform 0.1s ease;
+        }
+
+        .table tbody tr:hover {
+            background: rgba(78, 84, 200, 0.04);
+            transform: translateY(-1px);
+        }
+
+        .badge {
+            border-radius: 999px;
+        }
+
+        .pagination .page-link {
+            border-radius: 999px !important;
+        }
+
+        .pagination .page-item.active .page-link {
+            background-color: #4e54c8;
+            border-color: #4e54c8;
+        }
+
+        .fade-in {
+            animation: fadeIn 0.4s ease-out;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(8px); }
+            to   { opacity: 1; transform: translateY(0); }
+        }
+
+        @media (max-width: 992px) {
+            .page-card {
+                flex-direction: column;
+            }
+            .page-left {
+                margin-right: 0;
+                margin-bottom: 12px;
+            }
+        }
+
+        @media (max-width: 600px) {
+            .page-left {
+                padding: 20px 16px;
+            }
+            .page-right {
+                padding: 18px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="main-wrapper">
+    <div class="title-block">
+        <h1>Admin Dashboard</h1>
+        <p>Monitor, filter, and update complaints raised by students.</p>
+    </div>
+
+    <div class="page-card">
+
+        <!-- LEFT INFO PANEL -->
+        <div class="page-left">
+            <div class="left-badge">Admin Panel</div>
+            <h2>College Complaint Overview 🛠️</h2>
+            <p>
+                Use this dashboard to track all incoming complaints,
+                prioritize high-severity issues, and close them once resolved.
+            </p>
+            <p class="mt-3">
+                You can also create new admin accounts to share responsibility
+                with other staff members.
+            </p>
+        </div>
+
+        <!-- RIGHT MAIN PANEL -->
+        <div class="page-right fade-in">
+
+            <!-- Header buttons -->
+            <div class="page-header">
+                <h3>Complaints Management</h3>
+                <div class="top-actions">
+                    <a href="/create-admin/" class="btn btn-sm btn-outline-dark">Add Admin</a>
+                    <a href="/" class="btn btn-sm btn-outline-secondary">Home</a>
+                    <a href="/logout/" class="btn btn-sm btn-danger">Logout</a>
+                </div>
+            </div>
+
+            <!-- Messages -->
+            {% if messages %}
+                <div class="mb-2">
+                    {% for m in messages %}
+                        <div class="alert alert-{{ m.tags|default:'info' }} py-2 mb-1">
+                            {{ m }}
+                        </div>
+                    {% endfor %}
+                </div>
+            {% endif %}
+
+            <!-- Stats -->
+            <div class="row stats-row mb-3">
+                <div class="col-sm-6 col-md-3 mb-2">
+                    <div class="card text-center shadow-sm">
+                        <div class="card-body py-2">
+                            <h6 class="text-muted mb-1">Total</h6>
+                            <h3>{{ total_count }}</h3>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-sm-6 col-md-3 mb-2">
+                    <div class="card text-center shadow-sm">
+                        <div class="card-body py-2">
+                            <h6 class="text-muted mb-1">Open</h6>
+                            <h3 class="text-danger">{{ open_count }}</h3>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-sm-6 col-md-3 mb-2">
+                    <div class="card text-center shadow-sm">
+                        <div class="card-body py-2">
+                            <h6 class="text-muted mb-1">Closed</h6>
+                            <h3 class="text-success">{{ closed_count }}</h3>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-sm-6 col-md-3 mb-2">
+                    <div class="card text-center shadow-sm">
+                        <div class="card-body py-2">
+                            <h6 class="text-muted mb-1">High Severity</h6>
+                            <h3 class="text-warning">{{ high_severity_count }}</h3>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Filters -->
+            <form method="get" class="row filters-row">
+                <div class="col-md-4 mb-2">
+                    <label class="form-label">Status Filter</label>
+                    <select name="status" class="form-select">
+                        <option value="all" {% if status_filter == "all" or not status_filter %}selected{% endif %}>All</option>
+                        <option value="open"   {% if status_filter == "open" %}selected{% endif %}>Open</option>
+                        <option value="closed" {% if status_filter == "closed" %}selected{% endif %}>Closed</option>
+                    </select>
+                </div>
+
+                <div class="col-md-4 mb-2">
+                    <label class="form-label">Severity Filter</label>
+                    <select name="severity" class="form-select">
+                        <option value="all" {% if severity_filter == "all" or not severity_filter %}selected{% endif %}>All</option>
+                        <option value="low"    {% if severity_filter == "low" %}selected{% endif %}>Low</option>
+                        <option value="medium" {% if severity_filter == "medium" %}selected{% endif %}>Medium</option>
+                        <option value="high"   {% if severity_filter == "high" %}selected{% endif %}>High</option>
+                    </select>
+                </div>
+
+                <div class="col-md-4 d-flex align-items-end mb-2">
+                    <button class="btn btn-primary w-100">Apply Filters</button>
+                </div>
+            </form>
+
+            <!-- Table + Pagination inside inner card -->
+            <div class="card-inner">
+
+                <table class="table table-bordered table-striped align-middle">
+                    <thead class="table-dark">
+                    <tr>
+                        <th>ID</th>
+                        <th>Reg No</th>
+                        <th>Title</th>
+                        <th>Category</th>
+                        <th>Status</th>
+                        <th>Severity</th>
+                        <th>Image</th>
+                        <th>Update</th>
+                    </tr>
+                    </thead>
+
+                    <tbody>
+                    {% for c in page_obj %}
+                        <tr>
+                            <td>{{ c.id }}</td>
+
+                            <!-- Registration Number -->
+                            <td>
+                                {% if c.user %}
+                                    {{ c.user.username }}
+                                {% else %}
+                                    <span class="text-muted">N/A</span>
+                                {% endif %}
+                            </td>
+
+                            <td>
+                                <a href="{% url 'complaint_detail' c.id %}"
+                                class="text-decoration-none fw-semibold text-dark">
+                                    {{ c.title }}
+                                </a>
+                            </td>
+                            <td>{{ c.category }}</td>
+
+                            <!-- Status badge -->
+                            <td>
+                                {% if c.status == 'open' %}
+                                    <span class="badge bg-danger">Open</span>
+                                {% else %}
+                                    <span class="badge bg-success">Closed</span>
+                                {% endif %}
+                            </td>
+
+                            <!-- Severity badge -->
+                            <td>
+                                {% if c.severity == 'high' %}
+                                    <span class="badge bg-danger">High</span>
+                                {% elif c.severity == 'medium' %}
+                                    <span class="badge bg-warning text-dark">Medium</span>
+                                {% else %}
+                                    <span class="badge bg-info">Low</span>
+                                {% endif %}
+                            </td>
+
+                            <!-- Image preview -->
+                            <td>
+                                {% if c.evidence_image %}
+                                    <a href="{{ c.evidence_image.url }}" target="_blank">
+                                        <img src="{{ c.evidence_image.url }}" width="70" height="70" class="rounded">
+                                    </a>
+                                {% else %}
+                                    <span class="text-muted">No Image</span>
+                                {% endif %}
+                            </td>
+
+                            <!-- Update status form -->
+                            <td>
+                                <form action="{% url 'update_status' c.id %}" method="post">
+                                    {% csrf_token %}
+                                    <select name="status" class="form-select form-select-sm mb-1">
+                                        <option value="open"   {% if c.status == "open" %}selected{% endif %}>Open</option>
+                                        <option value="closed" {% if c.status == "closed" %}selected{% endif %}>Closed</option>
+                                    </select>
+                                    <button class="btn btn-sm btn-primary w-100">Update</button>
+                                </form>
+                            </td>
+                        </tr>
+                    {% empty %}
+                        <tr>
+                            <td colspan="8" class="text-center text-muted">No complaints found.</td>
+                        </tr>
+                    {% endfor %}
+                    </tbody>
+                </table>
+
+                <!-- Pagination -->
+                {% if page_obj.paginator.num_pages > 1 %}
+                    <nav aria-label="Page navigation" class="mt-3">
+                        <ul class="pagination justify-content-center">
+
+                            {% if page_obj.has_previous %}
+                                <li class="page-item">
+                                    <a class="page-link"
+                                       href="?page={{ page_obj.previous_page_number }}{% if status_filter %}&status={{ status_filter }}{% endif %}{% if severity_filter %}&severity={{ severity_filter }}{% endif %}">
+                                        « Prev
+                                    </a>
+                                </li>
+                            {% else %}
+                                <li class="page-item disabled">
+                                    <span class="page-link">« Prev</span>
+                                </li>
+                            {% endif %}
+
+                            {% for num in page_obj.paginator.page_range %}
+                                {% if num == page_obj.number %}
+                                    <li class="page-item active">
+                                        <span class="page-link">{{ num }}</span>
+                                    </li>
+                                {% else %}
+                                    <li class="page-item">
+                                        <a class="page-link"
+                                           href="?page={{ num }}{% if status_filter %}&status={{ status_filter }}{% endif %}{% if severity_filter %}&severity={{ severity_filter }}{% endif %}">
+                                            {{ num }}
+                                        </a>
+                                    </li>
+                                {% endif %}
+                            {% endfor %}
+
+                            {% if page_obj.has_next %}
+                                <li class="page-item">
+                                    <a class="page-link"
+                                       href="?page={{ page_obj.next_page_number }}{% if status_filter %}&status={{ status_filter }}{% endif %}{% if severity_filter %}&severity={{ severity_filter }}{% endif %}">
+                                        Next »
+                                    </a>
+                                </li>
+                            {% else %}
+                                <li class="page-item disabled">
+                                    <span class="page-link">Next »</span>
+                                </li>
+                            {% endif %}
+
+                        </ul>
+                    </nav>
+                {% endif %}
+
+            </div>
+
+        </div>
+    </div>
+</div>
+
+</body>
+</html>

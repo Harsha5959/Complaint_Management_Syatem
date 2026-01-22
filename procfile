@@ -1,0 +1,1 @@
+ web: gunicorn Complaint_Management_System.wsgi

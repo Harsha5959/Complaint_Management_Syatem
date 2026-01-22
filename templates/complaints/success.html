@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Complaint Submitted</title>
+    <link rel="stylesheet"
+          href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css">
+
+    <style>
+        body {
+            margin: 0;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: linear-gradient(120deg, #4e54c8, #8f94fb);
+            background-size: 200% 200%;
+            animation: gradientMove 10s ease infinite;
+            font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+        }
+
+        @keyframes gradientMove {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        .main-wrapper {
+            width: 95%;
+            max-width: 900px;
+        }
+
+        .title-block {
+            text-align: center;
+            color: #fff;
+            margin-bottom: 24px;
+        }
+
+        .title-block h1 {
+            font-weight: 700;
+        }
+
+        .title-block p {
+            opacity: 0.9;
+        }
+
+        .page-card {
+            border-radius: 24px;
+            overflow: hidden;
+            background: #ffffff;
+            box-shadow: 0 24px 50px rgba(0, 0, 0, 0.28);
+            padding: 22px;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0;
+            animation: cardPop 0.55s ease-out;
+        }
+
+        @keyframes cardPop {
+            from {
+                opacity: 0;
+                transform: translateY(30px) scale(0.97);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0) scale(1);
+            }
+        }
+
+        .page-left {
+            flex: 1 1 40%;
+            padding: 28px 22px;
+            background: radial-gradient(circle at top left, #8f94fb, #4e54c8);
+            color: #fff;
+            border-radius: 20px;
+            margin-right: 16px;
+            position: relative;
+            overflow: hidden;
+            min-height: 260px;
+        }
+
+        .page-left::before {
+            content: "";
+            position: absolute;
+            width: 160px;
+            height: 160px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.12);
+            top: -40px;
+            right: -50px;
+            animation: floatBlob 6s ease-in-out infinite alternate;
+        }
+
+        @keyframes floatBlob {
+            from { transform: translateY(0); }
+            to   { transform: translateY(16px); }
+        }
+
+        .page-left h2 {
+            font-weight: 700;
+            margin-bottom: 8px;
+        }
+
+        .page-left p {
+            font-size: 0.95rem;
+            opacity: 0.95;
+        }
+
+        .left-badge {
+            display: inline-block;
+            padding: 6px 12px;
+            border-radius: 999px;
+            background: rgba(255, 255, 255, 0.18);
+            font-size: 0.8rem;
+            margin-bottom: 10px;
+        }
+
+        .page-right {
+            flex: 1 1 55%;
+            padding: 28px 26px 22px;
+            position: relative;
+            text-align: center;
+        }
+
+        .check-circle {
+            width: 80px;
+            height: 80px;
+            border-radius: 50%;
+            background: #e6f9ee;
+            margin: 0 auto 16px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            animation: popCheck 0.5s ease-out 0.2s forwards;
+            opacity: 0;
+            transform: scale(0.7);
+        }
+
+        @keyframes popCheck {
+            to {
+                opacity: 1;
+                transform: scale(1);
+            }
+        }
+
+        .check-circle span {
+            font-size: 38px;
+            color: #28a745;
+        }
+
+        .page-right h3 {
+            font-weight: 600;
+            margin-bottom: 8px;
+        }
+
+        .page-right p {
+            color: #555;
+            margin-bottom: 20px;
+        }
+
+        .btn-primary,
+        .btn-outline-primary,
+        .btn-secondary,
+        .btn-outline-danger {
+            border-radius: 999px;
+            padding: 9px 16px;
+            font-weight: 500;
+            margin: 4px;
+        }
+
+        .btn-primary:hover,
+        .btn-outline-primary:hover,
+        .btn-secondary:hover,
+        .btn-outline-danger:hover {
+            transform: translateY(-1px);
+            box-shadow: 0 10px 20px rgba(78, 84, 200, 0.2);
+        }
+
+        @media (max-width: 900px) {
+            .page-card {
+                flex-direction: column;
+            }
+            .page-left {
+                margin-right: 0;
+                margin-bottom: 12px;
+            }
+        }
+
+        @media (max-width: 600px) {
+            .page-left {
+                padding: 20px 16px;
+            }
+            .page-right {
+                padding: 20px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="main-wrapper">
+    <div class="title-block">
+        <h1>Complaint Submitted</h1>
+        <p>Thank you for taking the time to report your issue.</p>
+    </div>
+
+    <div class="page-card">
+
+        <!-- LEFT INFO PANEL -->
+        <div class="page-left">
+            <div class="left-badge">Student Portal</div>
+            <h2>We’ve received your complaint ✅</h2>
+            <p>
+                Our team or the concerned department will review your complaint and
+                take the necessary action as soon as possible.
+            </p>
+            <p class="mt-3">
+                You can always check the current status from the
+                <strong>My Complaints</strong> section.
+            </p>
+        </div>
+
+        <!-- RIGHT SUCCESS PANEL -->
+        <div class="page-right">
+            <div class="check-circle">
+                <span>✔</span>
+            </div>
+
+            <h3>Submitted Successfully</h3>
+            <p>Your complaint has been recorded. What would you like to do next?</p>
+
+            <div class="d-grid gap-2 mb-2">
+                <a href="/submit/" class="btn btn-primary">Submit Another Complaint</a>
+                <a href="/my-complaints/" class="btn btn-outline-primary">View My Complaints</a>
+            </div>
+
+            <div class="d-grid gap-2">
+                <a href="/" class="btn btn-secondary">Back to Home</a>
+                <a href="/logout/" class="btn btn-outline-danger">Logout</a>
+            </div>
+        </div>
+
+    </div>
+</div>
+
+</body>
+</html>

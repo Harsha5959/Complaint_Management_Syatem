@@ -1,0 +1,468 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Complaint Management System</title>
+    <link rel="stylesheet"
+          href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css">
+
+    <style>
+        body {
+            margin: 0;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: linear-gradient(120deg, #4e54c8, #8f94fb);
+            background-size: 200% 200%;
+            animation: gradientMove 10s ease infinite;
+            font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+        }
+
+        @keyframes gradientMove {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        .main-wrapper {
+            width: 95%;
+            max-width: 1050px;
+        }
+
+        .title-block {
+            text-align: center;
+            color: #fff;
+            margin-bottom: 24px;
+        }
+
+        .title-block h1 {
+            font-weight: 700;
+        }
+
+        .title-block p {
+            opacity: 0.9;
+        }
+
+        .switch-card {
+            border-radius: 24px;
+            overflow: hidden;
+            background: #ffffff;
+            box-shadow: 0 24px 50px rgba(0, 0, 0, 0.28);
+            padding: 22px;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0;
+            animation: cardPop 0.55s ease-out;
+        }
+
+        @keyframes cardPop {
+            from {
+                opacity: 0;
+                transform: translateY(30px) scale(0.97);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0) scale(1);
+            }
+        }
+
+        .switch-left {
+            flex: 1 1 40%;
+            padding: 28px 22px;
+            background: radial-gradient(circle at top left, #8f94fb, #4e54c8);
+            color: #fff;
+            border-radius: 20px;
+            margin-right: 16px;
+            position: relative;
+            overflow: hidden;
+            min-height: 320px;
+        }
+
+        .switch-left::before {
+            content: "";
+            position: absolute;
+            width: 180px;
+            height: 180px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.12);
+            top: -50px;
+            right: -60px;
+            animation: floatBlob 6s ease-in-out infinite alternate;
+        }
+
+        @keyframes floatBlob {
+            from { transform: translateY(0); }
+            to   { transform: translateY(16px); }
+        }
+
+        .switch-left h2 {
+            font-weight: 700;
+            margin-bottom: 8px;
+        }
+
+        .switch-left p {
+            font-size: 0.95rem;
+            opacity: 0.95;
+        }
+
+        .switch-badge {
+            display: inline-block;
+            padding: 6px 12px;
+            border-radius: 999px;
+            background: rgba(255, 255, 255, 0.18);
+            font-size: 0.8rem;
+            margin-bottom: 10px;
+        }
+
+        .toggle-buttons {
+            margin-top: 24px;
+            display: inline-flex;
+            padding: 4px;
+            border-radius: 999px;
+            background: rgba(255, 255, 255, 0.18);
+        }
+
+        .toggle-button {
+            border: none;
+            background: transparent;
+            color: #f0f0ff;
+            padding: 8px 20px;
+            border-radius: 999px;
+            font-size: 0.9rem;
+            cursor: pointer;
+            transition: background 0.2s ease, color 0.2s ease, transform 0.1s ease, box-shadow 0.15s ease;
+        }
+
+        .toggle-button.active {
+            background: #ffffff;
+            color: #4e54c8;
+            transform: translateY(-1px);
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.18);
+        }
+
+        .switch-right {
+            flex: 1 1 55%;
+            padding: 30px;
+            position: relative;
+            min-height: 420px;   /* bigger box so content fits */
+        }
+
+        .form-panel {
+            position: absolute;
+            top: 25px;
+            left: 25px;
+            right: 25px;
+            opacity: 0;
+            transform: translateX(25px);
+            pointer-events: none;
+            transition: opacity 0.3s ease, transform 0.3s ease;
+        }
+
+        .form-panel.active {
+            opacity: 1;
+            transform: translateX(0);
+            pointer-events: auto;
+        }
+
+        .form-title {
+            font-weight: 600;
+            margin-bottom: 3px;
+        }
+
+        .form-subtitle {
+            font-size: 0.9rem;
+            color: #666;
+            margin-bottom: 14px;
+        }
+
+        .form-control,
+        .form-control:focus {
+            border-radius: 10px;
+            box-shadow: none;
+            border: 1px solid #ddd;
+        }
+
+        .btn-auth {
+            border-radius: 999px;
+            padding: 9px 14px;
+            font-weight: 500;
+            transition: transform 0.15s ease, box-shadow 0.15s ease;
+        }
+
+        .btn-auth:hover {
+            transform: translateY(-1px);
+            box-shadow: 0 10px 20px rgba(78, 84, 200, 0.2);
+        }
+
+        .small-link {
+            font-size: 0.85rem;
+            margin-top: 8px;
+        }
+
+        .small-link a {
+            text-decoration: none;
+        }
+
+        .small-link a:hover {
+            text-decoration: underline;
+        }
+
+        /* Shake animation for incorrect login */
+        .shake {
+            animation: shake 0.25s ease-in-out;
+        }
+
+        @keyframes shake {
+            0% { transform: translateX(0); }
+            25% { transform: translateX(-5px); }
+            50% { transform: translateX(5px); }
+            75% { transform: translateX(-4px); }
+            100% { transform: translateX(0); }
+        }
+
+        @media (max-width: 900px) {
+            .switch-card {
+                flex-direction: column;
+            }
+            .switch-left {
+                margin-right: 0;
+                margin-bottom: 12px;
+            }
+            .switch-right {
+                min-height: 420px;
+            }
+        }
+
+        @media (max-width: 600px) {
+            .switch-left {
+                padding: 20px 16px;
+            }
+            .switch-right {
+                padding: 18px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="main-wrapper">
+    <div class="title-block">
+        <h1>Complaint Management System</h1>
+        <p>Centralized portal for students and admins to manage complaints efficiently</p>
+    </div>
+
+    {# Logged-in Student View #}
+    {% if user.is_authenticated and not user.is_staff %}
+        <div class="switch-card">
+            <div class="switch-left">
+                <div class="switch-badge">Student Portal</div>
+                <h2>Welcome, {{ user.username }}</h2>
+                <p>You can submit new complaints and track the status of previously raised issues.</p>
+            </div>
+
+            <div class="switch-right" style="position: relative;">
+                <div class="form-panel active" style="position: static; opacity: 1; transform: none;">
+                    <h3 class="form-title">Quick Actions</h3>
+                    <p class="form-subtitle">Choose what you want to do next</p>
+
+                    <a href="/submit/" class="btn btn-primary btn-auth w-100 mb-2">Submit a Complaint</a>
+                    <a href="/my-complaints/" class="btn btn-outline-primary btn-auth w-100 mb-2">View My Complaints</a>
+                    <a href="/logout/" class="btn btn-danger btn-auth w-100">Logout</a>
+                </div>
+            </div>
+        </div>
+
+    {# Logged-in Admin View #}
+    {% elif user.is_authenticated and user.is_staff %}
+        <div class="switch-card">
+            <div class="switch-left">
+                <div class="switch-badge">Admin Panel</div>
+                <h2>Welcome, {{ user.username }}</h2>
+                <p>Monitor student complaints, update statuses, and manage admin accounts.</p>
+            </div>
+
+            <div class="switch-right" style="position: relative;">
+                <div class="form-panel active" style="position: static; opacity: 1; transform: none;">
+                    <h3 class="form-title">Admin Actions</h3>
+                    <p class="form-subtitle">Go to dashboard or manage admins</p>
+
+                    <a href="/admin-dashboard/" class="btn btn-dark btn-auth w-100 mb-2">Open Admin Dashboard</a>
+                    <a href="/create-admin/" class="btn btn-outline-dark btn-auth w-100 mb-2">Add New Admin</a>
+                    <a href="/logout/" class="btn btn-danger btn-auth w-100">Logout</a>
+                </div>
+            </div>
+        </div>
+
+    {# Anonymous: Show animated Student/Admin toggle with inline errors #}
+    {% else %}
+        <div class="switch-card">
+
+            <!-- Left side: description + toggle buttons -->
+            <div class="switch-left">
+                <div class="switch-badge">Unified Login</div>
+                <h2>Login as Student or Admin</h2>
+                <p>
+                    Use your <strong>Registration Number</strong> to log in as a student,
+                    or your <strong>Admin Username</strong> to access the admin panel.
+                </p>
+
+                <div class="toggle-buttons mt-3">
+                    <button type="button"
+                            class="toggle-button active"
+                            id="btnStudent">
+                        Student
+                    </button>
+                    <button type="button"
+                            class="toggle-button"
+                            id="btnAdmin">
+                        Admin
+                    </button>
+                </div>
+            </div>
+
+            <!-- Right side: sliding forms -->
+            <div class="switch-right">
+
+                <!-- Student login form -->
+                <div class="form-panel active" id="studentPanel">
+                    <h3 class="form-title">Student Login</h3>
+                    <p class="form-subtitle">Login with your Registration Number</p>
+
+                    {# Student-specific error messages #}
+                    {% if messages %}
+                        {% for m in messages %}
+                            {% if "student" in m.tags %}
+                                <div class="alert alert-danger py-2">{{ m }}</div>
+                            {% endif %}
+                        {% endfor %}
+                    {% endif %}
+
+                    <form method="POST" action="{% url 'student_login' %}">
+                        {% csrf_token %}
+
+                        <div class="mb-3">
+                            <label class="form-label">Registration Number</label>
+                            <input type="text"
+                                   name="reg_no"
+                                   class="form-control"
+                                   placeholder="Enter Your Registration Number"
+                                   required>
+                        </div>
+
+                        <div class="mb-3">
+                            <label class="form-label">Password</label>
+                            <input type="password"
+                                   name="password"
+                                   class="form-control"
+                                   placeholder="Enter Your Password"
+                                   required>
+                        </div>
+
+                        <button class="btn btn-primary btn-auth w-100" type="submit">
+                            Login as Student
+                        </button>
+
+                        <div class="small-link">
+                            New student?
+                            <a href="/student-signup/">Create account</a>
+                        </div>
+                    </form>
+                </div>
+
+                <!-- Admin login form -->
+                <div class="form-panel" id="adminPanel">
+                    <h3 class="form-title">Admin Login</h3>
+                    <p class="form-subtitle">Login with your admin credentials</p>
+
+                    {# Admin-specific error messages #}
+                    {% if messages %}
+                        {% for m in messages %}
+                            {% if "admin" in m.tags %}
+                                <div class="alert alert-danger py-2">{{ m }}</div>
+                            {% endif %}
+                        {% endfor %}
+                    {% endif %}
+
+                    <form method="POST" action="{% url 'admin_login' %}">
+                        {% csrf_token %}
+
+                        <div class="mb-3">
+                            <label class="form-label">Admin Username</label>
+                            <input type="text"
+                                   name="username"
+                                   class="form-control"
+                                   required>
+                        </div>
+
+                        <div class="mb-3">
+                            <label class="form-label">Password</label>
+                            <input type="password"
+                                   name="password"
+                                   class="form-control"
+                                   required>
+                        </div>
+
+                        <button class="btn btn-dark btn-auth w-100" type="submit">
+                            Login as Admin
+                        </button>
+
+                        <div class="small-link mt-2">
+                            <a href="/">← Back</a>
+                        </div>
+                    </form>
+                </div>
+
+            </div>
+        </div>
+    {% endif %}
+
+</div>
+
+<script>
+    const btnStudent = document.getElementById("btnStudent");
+    const btnAdmin = document.getElementById("btnAdmin");
+    const studentPanel = document.getElementById("studentPanel");
+    const adminPanel = document.getElementById("adminPanel");
+
+    function activateStudent() {
+        btnStudent.classList.add("active");
+        btnAdmin.classList.remove("active");
+        studentPanel.classList.add("active");
+        adminPanel.classList.remove("active");
+    }
+
+    function activateAdmin() {
+        btnAdmin.classList.add("active");
+        btnStudent.classList.remove("active");
+        adminPanel.classList.add("active");
+        studentPanel.classList.remove("active");
+    }
+
+    if (btnStudent && btnAdmin && studentPanel && adminPanel) {
+        btnStudent.addEventListener("click", activateStudent);
+        btnAdmin.addEventListener("click", activateAdmin);
+    }
+
+    // Auto-switch and shake panel when there are errors
+    document.addEventListener("DOMContentLoaded", function () {
+        if (!studentPanel || !adminPanel) return;
+
+        const studentError = studentPanel.querySelector(".alert-danger");
+        const adminError = adminPanel.querySelector(".alert-danger");
+
+        if (adminError) {
+            activateAdmin();
+            adminPanel.classList.add("shake");
+            setTimeout(() => adminPanel.classList.remove("shake"), 300);
+        } else if (studentError) {
+            activateStudent();
+            studentPanel.classList.add("shake");
+            setTimeout(() => studentPanel.classList.remove("shake"), 300);
+        }
+    });
+</script>
+
+</body>
+</html>

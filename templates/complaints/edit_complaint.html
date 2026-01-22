@@ -1,0 +1,333 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Edit Complaint</title>
+    <link rel="stylesheet"
+          href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css">
+
+    <style>
+        body {
+            margin: 0;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: linear-gradient(120deg, #4e54c8, #8f94fb);
+            background-size: 200% 200%;
+            animation: gradientMove 10s ease infinite;
+            font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+        }
+
+        @keyframes gradientMove {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        .main-wrapper {
+            width: 95%;
+            max-width: 1050px;
+        }
+
+        .title-block {
+            text-align: center;
+            color: #fff;
+            margin-bottom: 24px;
+        }
+
+        .title-block h1 {
+            font-weight: 700;
+        }
+
+        .title-block p {
+            opacity: 0.9;
+        }
+
+        .page-card {
+            border-radius: 24px;
+            overflow: hidden;
+            background: #ffffff;
+            box-shadow: 0 24px 50px rgba(0, 0, 0, 0.28);
+            padding: 22px;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0;
+            animation: cardPop 0.55s ease-out;
+        }
+
+        @keyframes cardPop {
+            from {
+                opacity: 0;
+                transform: translateY(30px) scale(0.97);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0) scale(1);
+            }
+        }
+
+        .page-left {
+            flex: 1 1 40%;
+            padding: 28px 22px;
+            background: radial-gradient(circle at top left, #8f94fb, #4e54c8);
+            color: #fff;
+            border-radius: 20px;
+            margin-right: 16px;
+            position: relative;
+            overflow: hidden;
+            min-height: 320px;
+        }
+
+        .page-left::before {
+            content: "";
+            position: absolute;
+            width: 180px;
+            height: 180px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.12);
+            top: -50px;
+            right: -60px;
+            animation: floatBlob 6s ease-in-out infinite alternate;
+        }
+
+        @keyframes floatBlob {
+            from { transform: translateY(0); }
+            to   { transform: translateY(16px); }
+        }
+
+        .page-left h2 {
+            font-weight: 700;
+            margin-bottom: 8px;
+        }
+
+        .page-left p {
+            font-size: 0.95rem;
+            opacity: 0.95;
+        }
+
+        .left-badge {
+            display: inline-block;
+            padding: 6px 12px;
+            border-radius: 999px;
+            background: rgba(255, 255, 255, 0.18);
+            font-size: 0.8rem;
+            margin-bottom: 10px;
+        }
+
+        .page-right {
+            flex: 1 1 55%;
+            padding: 26px 26px 20px;
+            position: relative;
+        }
+
+        .page-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 12px;
+        }
+
+        .page-header h3 {
+            margin: 0;
+            font-weight: 600;
+        }
+
+        .top-actions a {
+            margin-left: 6px;
+        }
+
+        .form-control,
+        .form-select,
+        .form-control:focus,
+        .form-select:focus {
+            border-radius: 10px;
+            box-shadow: none;
+            border: 1px solid #ddd;
+        }
+
+        textarea.form-control {
+            resize: vertical;
+            min-height: 100px;
+        }
+
+        .btn-primary,
+        .btn-outline-secondary {
+            border-radius: 999px;
+            padding: 9px 16px;
+            font-weight: 500;
+        }
+
+        .btn-primary:hover,
+        .btn-outline-secondary:hover {
+            transform: translateY(-1px);
+            box-shadow: 0 10px 20px rgba(78, 84, 200, 0.2);
+        }
+
+        .current-image {
+            margin-top: 6px;
+            font-size: 0.85rem;
+        }
+
+        .current-image img {
+            max-width: 120px;
+            border-radius: 10px;
+            margin-top: 4px;
+        }
+
+        @media (max-width: 900px) {
+            .page-card {
+                flex-direction: column;
+            }
+            .page-left {
+                margin-right: 0;
+                margin-bottom: 12px;
+            }
+        }
+
+        @media (max-width: 600px) {
+            .page-left {
+                padding: 20px 16px;
+            }
+            .page-right {
+                padding: 18px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="main-wrapper">
+    <div class="title-block">
+        <h1>Edit Complaint</h1>
+        <p>Update the details of your complaint if you made a mistake.</p>
+    </div>
+
+    <div class="page-card">
+
+        <!-- LEFT INFO PANEL -->
+        <div class="page-left">
+            <div class="left-badge">Edit Mode</div>
+            <h2>{{ complaint.title }}</h2>
+            <p>
+                You can change the title, category, description, severity and
+                even upload a new image. Once the complaint is closed, editing
+                will not be allowed.
+            </p>
+        </div>
+
+        <!-- RIGHT FORM PANEL -->
+        <div class="page-right">
+
+            <div class="page-header">
+                <h3>Update Details</h3>
+                <div class="top-actions">
+                    <a href="/my-complaints/" class="btn btn-sm btn-outline-secondary">My Complaints</a>
+                    <a href="/" class="btn btn-sm btn-outline-secondary">Home</a>
+                </div>
+            </div>
+
+            {% if messages %}
+                {% for m in messages %}
+                    <div class="alert alert-{{ m.tags|default:'info' }} py-2 mb-2">
+                        {{ m }}
+                    </div>
+                {% endfor %}
+            {% endif %}
+
+            <form method="POST" enctype="multipart/form-data">
+                {% csrf_token %}
+
+                <div class="mb-3">
+                    <label class="form-label">Title</label>
+                    <input type="text"
+                           name="title"
+                           class="form-control"
+                           value="{{ complaint.title }}"
+                           required>
+                </div>
+
+                <div class="row">
+                    <div class="col-md-6 mb-3">
+                        <label class="form-label">Category</label>
+                        <select name="category" id="categorySelect" class="form-select" required>
+                            <option value="">-- Select Category --</option>
+                            <option value="Hostel"    {% if not is_other and complaint.category == "Hostel" %}selected{% endif %}>Hostel</option>
+                            <option value="Mess"      {% if not is_other and complaint.category == "Mess" %}selected{% endif %}>Mess</option>
+                            <option value="Academics" {% if not is_other and complaint.category == "Academics" %}selected{% endif %}>Academics</option>
+                            <option value="Library"   {% if not is_other and complaint.category == "Library" %}selected{% endif %}>Library</option>
+                            <option value="Transport" {% if not is_other and complaint.category == "Transport" %}selected{% endif %}>Transport</option>
+                            <option value="Other"     {% if is_other %}selected{% endif %}>Other</option>
+                        </select>
+                    </div>
+
+                    <div class="col-md-6 mb-3" id="otherCategoryGroup"
+                         style="{% if is_other %}display:block;{% else %}display:none;{% endif %}">
+                        <label class="form-label">Other Category</label>
+                        <input type="text"
+                               name="other_category"
+                               class="form-control"
+                               placeholder="Enter your category"
+                               value="{{ other_category }}">
+                    </div>
+                </div>
+
+                <div class="mb-3">
+                    <label class="form-label">Description</label>
+                    <textarea name="description"
+                              class="form-control"
+                              required>{{ complaint.description }}</textarea>
+                </div>
+
+                <div class="row">
+                    <div class="col-md-6 mb-3">
+                        <label class="form-label">Severity</label>
+                        <select name="severity" class="form-select" required>
+                            <option value="low"    {% if complaint.severity == 'low' %}selected{% endif %}>Low</option>
+                            <option value="medium" {% if complaint.severity == 'medium' %}selected{% endif %}>Medium</option>
+                            <option value="high"   {% if complaint.severity == 'high' %}selected{% endif %}>High</option>
+                        </select>
+                    </div>
+
+                    <div class="col-md-6 mb-3">
+                        <label class="form-label">Replace Evidence Image (optional)</label>
+                        <input type="file" name="evidence_image" class="form-control">
+
+                        <div class="current-image">
+                            {% if complaint.evidence_image %}
+                                <span class="text-muted">Current image:</span><br>
+                                <img src="{{ complaint.evidence_image.url }}" alt="Current Evidence">
+                            {% else %}
+                                <span class="text-muted">No image uploaded.</span>
+                            {% endif %}
+                        </div>
+                    </div>
+                </div>
+
+                <button class="btn btn-primary w-100 mt-2" type="submit">
+                    Save Changes
+                </button>
+            </form>
+
+        </div>
+    </div>
+</div>
+
+<script>
+    const categorySelect = document.getElementById("categorySelect");
+    const otherCategoryGroup = document.getElementById("otherCategoryGroup");
+
+    if (categorySelect && otherCategoryGroup) {
+        categorySelect.addEventListener("change", function () {
+            if (this.value === "Other") {
+                otherCategoryGroup.style.display = "block";
+            } else {
+                otherCategoryGroup.style.display = "none";
+            }
+        });
+    }
+</script>
+
+</body>
+</html>
